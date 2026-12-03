@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Educação e Tecnologia: pesquisa estatística</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F4F6F8;
+            --fg: #14202B;
+            --mut: #5A6B7B;
+            --card: #fff;
+            --a: #2F6DB5;
+            --m: #B8C2CC;
+            --am: #C77700;
+            --bd: #D5DCE3;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0F1A24;
+                --fg: #E8EEF4;
+                --mut: #9FB0C0;
+                --card: #16232F;
+                --a: #6AA6E8;
+                --m: #3A4B5B;
+                --am: #F0A93B;
+                --bd: #263645;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0F1A24;
+            --fg: #E8EEF4;
+            --mut: #9FB0C0;
+            --card: #16232F;
+            --a: #6AA6E8;
+            --m: #3A4B5B;
+            --am: #F0A93B;
+            --bd: #263645;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px))
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 17px/1.6 Inter, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            line-height: 1.2
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            background: var(--bg);
+            border-bottom: 1px solid var(--bd);
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            padding: 12px 20px;
+            white-space: nowrap
+        }
+
+        nav a {
+            color: var(--mut);
+            text-decoration: none;
+            font-size: 15px
+        }
+
+        nav a:hover {
+            color: var(--a)
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 10
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px 80px
+        }
+
+        section {
+            padding-top: 56px
+        }
+
+        h1 {
+            font-size: clamp(34px, 6vw, 58px);
+            margin: 56px 0 16px
+        }
+
+        h2 {
+            font-size: 30px;
+            margin: 0 0 16px
+        }
+
+        h3 {
+            font-size: 20px;
+            margin: 28px 0 8px
+        }
+
+        h4 {
+            margin: 16px 0 4px;
+            font-size: 16px
+        }
+
+        .lead {
+            font-size: 20px;
+            max-width: 62ch;
+            color: var(--mut)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            padding: 18px 20px
+        }
+
+        .kpi {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 36px;
+            margin: 28px 0
+        }
+
+        .kpi b {
+            font: 700 38px 'Space Grotesk', sans-serif;
+            color: var(--a);
+            display: block;
+            line-height: 1.1
+        }
+
+        .kpi span {
+            color: var(--mut);
+            font-size: 15px
+        }
+
+        .sc,
+        figure.tb {
+            overflow-x: auto;
+            margin: 0
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 15px;
+            background: var(--card)
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 6px 10px;
+            border-bottom: 1px solid var(--bd);
+            white-space: nowrap
+        }
+
+        th {
+            background: var(--a);
+            color: var(--bg)
+        }
+
+        figcaption {
+            font-size: 14px;
+            color: var(--mut);
+            margin: 6px 0
+        }
+
+        figure.ch {
+            margin: 24px 0
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            font-size: 13px;
+            fill: var(--fg)
+        }
+
+        .lb {
+            fill: var(--mut)
+        }
+
+        .a {
+            fill: var(--a)
+        }
+
+        .m {
+            fill: var(--m)
+        }
+
+        .ax {
+            stroke: var(--mut)
+        }
+
+        .rf {
+            stroke: var(--am);
+            stroke-dasharray: 4 3
+        }
+
+        .calc ul {
+            margin: 0 0 8px;
+            padding-left: 20px
+        }
+
+        li {
+            margin: 2px 0
+        }
+
+        .res {
+            color: var(--a);
+            font-weight: 600
+        }
+
+        details {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            padding: 10px 18px;
+            margin: 10px 0
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        footer {
+            color: var(--mut);
+            font-size: 14px;
+            border-top: 1px solid var(--bd);
+            padding: 20px;
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a href="#resumo">Resumo</a><a href="#metodo">Metodologia</a><a href="#dados">Dados brutos</a><a
+            href="#freq">Frequências</a><a href="#graficos">Gráficos</a><a href="#calculos">Cálculos</a><a
+            href="#analise">Análise</a><a href="#literatura">Literatura</a><a href="#conclusao">Conclusão</a></nav>
+    <main>
+        <section id="resumo">
+            <h1>Educação e tecnologia: como 38 estudantes estudam com ferramentas digitais</h1>
+            <p class="lead">Pesquisa estatística descritiva sobre o uso de ferramentas digitais na aprendizagem no
+                ensino superior. Trabalho de Estatística de João Dias Carneiro Neto e Déborah Lanne de Negreiros Oliveira.</p>
+            <div class="kpi" id="kpi"></div>
+            <p>A inteligência artificial lidera as ferramentas, a percepção de contribuição é alta e homogênea, mas o
+                tempo de estudo e o gasto variam muito: em ambos a média representa mal o grupo.</p>
+        </section>
+        <section id="metodo">
+            <h2>Metodologia</h2>
+            <div class="grid">
+                <div class="box">
+                    <h4>Tipo</h4>Pesquisa quantitativa, descritiva e de campo, com questionário estruturado de 11
+                    perguntas no Google Forms, respostas anônimas, coletadas pelos autores.
+                </div>
+                <div class="box">
+                    <h4>Amostra</h4>38 estudantes de conveniência: 19 de Medicina, 6 de Direito, 6 de Licenciatura em
+                    Matemática, 6 de Tecnologia em Sistemas para Internet e 1 de Engenharia Civil.
+                </div>
+                <div class="box">
+                    <h4>Tratamento</h4>Três respostas aproximadas foram convertidas (12,5 h; 11 h; 30 h). Uma resposta
+                    sem horas e duas sem nº de ferramentas ficaram fora dos cálculos dessas variáveis. Nenhum dado foi
+                    inventado.
+                </div>
+            </div>
+            <h3>Objetivos</h3>
+            <ul>
+                <li>Identificar ferramentas e dispositivos mais usados.</li>
+                <li>Quantificar horas semanais de estudo digital e gasto mensal.</li>
+                <li>Verificar a percepção de contribuição e a frequência de distração.</li>
+                <li>Avaliar a dispersão e a representatividade da média.</li>
+            </ul>
+        </section>
+        <section id="dados">
+            <h2>Dados brutos</h2>
+            <p>Tabela 1 – respostas coletadas (n = 38). “—” indica resposta sem número único.</p>
+            <div class="sc" id="raw"></div>
+        </section>
+        <section id="freq">
+            <h2>Distribuições de frequências</h2>
+            <p>fi: absoluta; fr: relativa; Fi e Fr acum.: acumuladas (só para variáveis ordinais e quantitativas).</p>
+            <div class="grid" id="ft"></div>
+        </section>
+        <section id="graficos">
+            <h2>Gráficos</h2>
+            <div id="gr"></div>
+        </section>
+        <section id="calculos">
+            <h2>Cálculos estatísticos</h2>
+            <p>Foram usadas as fórmulas <b>amostrais</b> (divisor n − 1): os respondentes são uma amostra de
+                conveniência de uma população maior de estudantes. Os cálculos partem dos dados brutos.</p>
+            <div id="cc"></div>
+            <h3>Resumo</h3>
+            <div class="sc" id="rs"></div>
+        </section>
+        <section id="analise">
+            <h2>Análise e interpretação</h2>
+            <details open>
+                <summary>1. Qual foi o principal resultado?</summary>
+                <p>ChatGPT/IA é a ferramenta mais usada (57,89%), o tablet é o dispositivo preferido (47,37%) e 55,26%
+                    dão nota 10 à contribuição da tecnologia (média 9,32). O uso médio é de 14,53 h por semana,
+                    sobretudo para pesquisa (34,21%) e revisão de conteúdo (31,58%).</p>
+            </details>
+            <details open>
+                <summary>2. Qual variável teve maior dispersão?</summary>
+                <p>O gasto mensal (CV 217,04%), seguido das horas semanais (88,33%), do nº de ferramentas (33,75%), da
+                    idade (24,89%) e da nota de contribuição (9,70%).</p>
+            </details>
+            <details open>
+                <summary>3. A média representa bem os dados?</summary>
+                <p>Não, nas duas variáveis analisadas. Nas horas, os valores de 56 h e 60 h puxam a média acima da
+                    mediana (10 h). No gasto, 24 dos 38 não gastam nada; entre os 14 que gastam, a média é R$ 77,92 e a
+                    mediana R$ 42,00.</p>
+            </details>
+            <details open>
+                <summary>4. O que a mediana e a moda revelam?</summary>
+                <p>O comportamento típico é moderado: 10 h semanais (modas de 10 h e 20 h) e gasto zero.</p>
+            </details>
+            <details open>
+                <summary>5. Os dados são homogêneos ou dispersos?</summary>
+                <p>Dispersos: o desvio-padrão é de 12,83 h para média de 14,53 h e de R$ 62,31 para média de R$ 28,71.
+                    Só a nota de contribuição é homogênea.</p>
+            </details>
+            <details open>
+                <summary>6. Que conclusões podem ser tiradas?</summary>
+                <p>No grupo estudado, a tecnologia, especialmente a IA, está incorporada à rotina e é muito bem
+                    avaliada. O tempo de uso varia bastante e o gasto se concentra em poucos. Quase metade (47,37%) se
+                    distrai com frequência ou sempre.</p>
+            </details>
+            <details open>
+                <summary>7. Quais foram as limitações?</summary>
+                <p>Amostra pequena e de conveniência (metade de Medicina); dados autodeclarados; três respostas
+                    convertidas e três excluídas de cálculos; valores extremos; a nota mede percepção, não aprendizagem.
+                </p>
+            </details>
+        </section>
+        <section id="literatura">
+            <h2>Diálogo com a literatura</h2>
+            <p><a href="https://www.scielo.br/j/edur/a/vnXmgcZYr4hd9fW7ZSFGqMq/?lang=pt" target="_blank" rel="noopener noreferrer" >Durso (2025)</a>  afirma que o uso de IA generativa pelos estudantes é uma realidade que não pode ser negada.
+                Na amostra, 57,89% usam ChatGPT/IA, principalmente para pesquisa e revisão de conteúdo, usos que o autor
+                reconhece como benéficos. A nota média de 9,32 deve ser lida com cautela: o autor alerta para erros das
+                ferramentas e para o risco de substituírem competências como análise crítica e aprendizagem autônoma,
+                algo que esta pesquisa não mediu. Já os 63,16% sem nenhum gasto são compatíveis com sua preocupação com
+                o acesso a versões pagas, embora a amostra não permita concluir sobre desigualdade.</p>
+        </section>
+        <section id="conclusao">
+            <h2>Conclusão</h2>
+            <p>A pesquisa analisou como 38 estudantes usam ferramentas digitais na aprendizagem. O principal achado é a
+                centralidade da inteligência artificial: 57,89% apontaram o ChatGPT/IA como ferramenta mais usada, bem à
+                frente do YouTube (18,42%), e a contribuição percebida é muito alta (média 9,32; CV 9,70%).</p>
+            <p>No tempo de uso, a média de 14,53 h semanais esconde um comportamento típico mais moderado (mediana 10 h;
+                modas 10 h e 20 h). Com CV de 88,33%, a média sozinha descreve mal o grupo. O gasto mensal foi a
+                variável mais dispersa (CV 217,04%): 63,16% não gastam nada e a média de R$ 28,71 é puxada por poucos
+                valores altos.</p>
+            <p>Os resultados valem para este grupo e não podem ser generalizados, dadas a amostra pequena, de
+                conveniência e concentrada em Medicina. A Estatística foi essencial: as tabelas e os gráficos
+                organizaram as respostas e o coeficiente de variação mostrou até que ponto a média é confiável. Sem ele,
+                a média de gasto levaria à conclusão equivocada de que o estudante comum paga por ferramentas digitais.
+            </p>
+            <h3>Referências</h3>
+            <p>BUSSAB, W. O.; MORETTIN, P. A. <b>Estatística básica</b>. 9. ed. São Paulo: Saraiva, 2017.<br>CRESPO, A.
+                A. <b>Estatística fácil</b>. 19. ed. São Paulo: Saraiva, 2009.<br>DURSO, S. O. O uso da inteligência
+                artificial na educação e o desenvolvimento de competências dos estudantes. <b>Educação em Revista</b>,
+                Belo Horizonte, v. 41, e57645, 2025. DOI: 10.1590/0102-469857645.<br>LARSON, R.; FARBER, B.
+                <b>Estatística aplicada</b>. 6. ed. São Paulo: Pearson, 2016.</p>
+        </section>
+    </main>
+    <footer>Fonte dos dados: pesquisa dos autores (2026).</footer>
+    <script>
+        const CN = { M: 'Medicina', D: 'Direito', L: 'Licenciatura em Matemática', T: 'Tecnologia em Sistemas para Internet', E: 'Engenharia Civil' }, AB = { M: 'Med.', D: 'Dir.', L: 'Lic. Mat.', T: 'TSI', E: 'Eng. Civil' };
+        const D = [[23, "L", 6, null, 3.0, "YouTube", "notebook", "revisar conteúdo", 10, "frequentemente", 0.0], [22, "L", 6, 20.0, 5.0, "YouTube", "notebook", "fazer tarefas", 8, "frequentemente", 0.0], [22, "L", 10, 4.0, 5.0, "Google Docs", "notebook", "fazer tarefas", 7, "às vezes", 0.0], [22, "L", 10, 20.0, 5.0, "outra", "notebook", "pesquisa", 10, "às vezes", 20.0], [31, "T", 4, 5.0, 3.0, "YouTube", "celular", "assistir aulas", 9, "raramente", 0.0], [21, "T", 4, 14.0, 3.0, "ChatGPT/IA", "notebook", "assistir aulas", 9, "às vezes", 34.0], [20, "T", 2, 20.0, 6.0, "YouTube", "celular", "pesquisa", 10, "sempre", 0.0], [19, "L", 4, 12.5, 3.0, "ChatGPT/IA", "tablet", "fazer tarefas", 10, "às vezes", 0.0], [20, "T", 4, 20.0, 4.0, "ChatGPT/IA", "notebook", "pesquisa", 10, "frequentemente", 0.0], [32, "T", 4, 10.0, 4.0, "ChatGPT/IA", "notebook", "revisar conteúdo", 9, "frequentemente", 0.0], [39, "L", 6, 30.0, null, "YouTube", "celular", "assistir aulas", 10, "às vezes", 100.0], [20, "M", 2, 2.0, 4.0, "ChatGPT/IA", "computador", "revisar conteúdo", 9, "às vezes", 0.0], [23, "M", 2, 10.0, 5.0, "ChatGPT/IA", "tablet", "pesquisa", 10, "às vezes", 0.0], [19, "M", 2, 11.0, 3.0, "ChatGPT/IA", "computador", "pesquisa", 9, "às vezes", 0.0], [22, "M", 2, 28.0, null, "ChatGPT/IA", "tablet", "revisar conteúdo", 9, "frequentemente", 0.0], [18, "M", 2, 20.0, 3.0, "outra", "tablet", "revisar conteúdo", 9, "às vezes", 100.0], [23, "M", 2, 11.0, 3.0, "YouTube", "tablet", "assistir aulas", 7, "às vezes", 120.0], [34, "M", 2, 5.0, 3.0, "ChatGPT/IA", "celular", "fazer tarefas", 10, "às vezes", 200.0], [22, "M", 4, 2.0, 4.0, "YouTube", "notebook", "pesquisa", 10, "sempre", 20.0], [23, "M", 4, 60.0, 4.0, "outra", "tablet", "revisar conteúdo", 9, "frequentemente", 10.0], [19, "M", 4, 25.0, 5.0, "ChatGPT/IA", "tablet", "pesquisa", 8, "frequentemente", 0.0], [21, "M", 4, 10.0, 5.0, "ChatGPT/IA", "tablet", "pesquisa", 10, "frequentemente", 20.0], [22, "M", 4, 5.0, 3.0, "ChatGPT/IA", "tablet", "revisar conteúdo", 10, "às vezes", 0.0], [21, "D", 5, 8.0, 3.0, "ChatGPT/IA", "tablet", "fazer tarefas", 10, "sempre", 65.0], [21, "M", 4, 10.0, 2.0, "ChatGPT/IA", "tablet", "pesquisa", 8, "sempre", 0.0], [21, "M", 4, 12.0, 3.0, "ChatGPT/IA", "tablet", "revisar conteúdo", 10, "às vezes", 0.0], [21, "M", 4, 6.0, 2.0, "ChatGPT/IA", "tablet", "pesquisa", 8, "frequentemente", 0.0], [23, "M", 4, 10.0, 3.0, "ChatGPT/IA", "notebook", "revisar conteúdo", 10, "frequentemente", 0.0], [30, "M", 4, 8.0, 7.0, "ChatGPT/IA", "tablet", "revisar conteúdo", 10, "frequentemente", 0.0], [24, "M", 4, 5.0, 2.0, "ChatGPT/IA", "tablet", "revisar conteúdo", 10, "às vezes", 0.0], [21, "M", 4, 56.0, 4.0, "ChatGPT/IA", "tablet", "fazer tarefas", 10, "frequentemente", 0.0], [20, "T", 4, 16.0, 5.0, "ChatGPT/IA", "notebook", "revisar conteúdo", 8, "às vezes", 0.0], [25, "D", 6, 20.0, 3.0, "outra", "tablet", "assistir aulas", 9, "às vezes", 21.9], [24, "D", 9, 18.0, 4.0, "outra", "computador", "assistir aulas", 9, "frequentemente", 300.0], [26, "D", 9, 10.0, 6.0, "Google Docs", "tablet", "pesquisa", 10, "às vezes", 30.0], [47, "D", 9, 8.0, 3.0, "Google Docs", "computador", "pesquisa", 10, "nunca", 0.0], [19, "E", 6, 4.0, 2.0, "outra", "notebook", "fazer tarefas", 10, "frequentemente", 50.0], [26, "D", 9, 2.0, 2.0, "ChatGPT/IA", "celular", "pesquisa", 10, "às vezes", 0.0]].map(r => ({ id: r[0], cu: r[1], se: r[2], h: r[3], fe: r[4], to: r[5], di: r[6], us: r[7], no: r[8], ds: r[9], ga: r[10] }));
+        const $ = s => document.querySelector(s), sum = a => a.reduce((s, x) => s + x, 0), f = (v, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }), cap = s => String(s)[0].toUpperCase() + String(s).slice(1), op = i => [1, .7, .45, .25].at(i);
+        const H = D.map(r => r.h).filter(v => v !== null), G = D.map(r => r.ga), FE = D.map(r => r.fe).filter(v => v !== null);
+        function stats(a) { const n = a.length, sx = sum(a), sx2 = sum(a.map(x => x * x)), m = sx / n, ss = sx2 - sx * sx / n, v = ss / (n - 1), s = Math.sqrt(v), so = [...a].sort((x, y) => x - y), c = {}; a.forEach(x => c[x] = (c[x] || 0) + 1); const mx = Math.max(...Object.values(c)); return { n, sx, sx2, m, ss, v, s, so, mx, md: n % 2 ? so[(n - 1) / 2] : (so[n / 2 - 1] + so[n / 2]) / 2, mo: Object.keys(c).filter(k => c[k] === mx).map(Number).sort((x, y) => x - y), at: so.at(-1) - so[0], mn: so[0], mxv: so.at(-1), cv: s / m * 100 } }
+        function freq(a, ord) { const c = {}; a.forEach(x => c[x] = (c[x] || 0) + 1); return (ord || Object.keys(c).sort((x, y) => c[y] - c[x])).map(k => [k, c[k] || 0]) }
+        function tbl(h, rows) { return '<table><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table>' }
+        function ftab(t, fr, ac) { const n = sum(fr.map(r => r[1])); let a = 0; const rows = fr.map(r => { a += r[1]; const x = [cap(r[0]), r[1], f(r[1] / n * 100) + '%']; if (ac) x.push(a, f(a / n * 100) + '%'); return x }); rows.push(['<b>Total</b>', '<b>' + n + '</b>', '<b>100,00%</b>'].concat(ac ? ['', ''] : [])); return '<figure class="tb"><figcaption><b>' + t + '</b></figcaption>' + tbl(['Categoria', 'fi', 'fr'].concat(ac ? ['Fi', 'Fr acum.'] : []), rows) + '</figure>' }
+        function cls(a, s, h, k) { return Array.from({ length: k }, (_, i) => { const lo = s + i * h; return { lo, hi: lo + h, f: a.filter(x => x >= lo && x < lo + h).length } }) }
+        const ax = (x, y) => `<text x="${x}" y="${y}" text-anchor="middle" class="lb">`;
+        function bar(fr, xt) { const n = sum(fr.map(r => r[1])), mx = Math.max(...fr.map(r => r[1])), x0 = 50, b = 250, bw = 580 / fr.length; let s = '<svg viewBox="0 0 640 300" role="img" aria-label="Gráfico de barras"><line x1="50" y1="20" x2="50" y2="250" class="ax"/><line x1="50" y1="250" x2="630" y2="250" class="ax"/><text transform="rotate(-90)" x="-135" y="16" text-anchor="middle" class="lb">Nº de estudantes</text>'; fr.forEach((r, i) => { const h = r[1] / mx * 170, x = x0 + i * bw + bw * .2; s += `<rect x="${x}" y="${b - h}" width="${bw * .6}" height="${h}" class="${i ? 'm' : 'a'}"/><text x="${x + bw * .3}" y="${b - h - 6}" text-anchor="middle">${r[1]} (${f(r[1] / n * 100, 1)}%)</text>${ax(x + bw * .3, b + 18)}${r[0]}</text>` }); return s + ax(340, 292) + xt + '</text></svg>' }
+        function pie(fr) { const n = sum(fr.map(r => r[1])); let a0 = 0, s = '<svg viewBox="0 0 560 300" role="img" aria-label="Gráfico de setores">'; fr.forEach((r, i) => { const a1 = a0 + r[1] / n * 2 * Math.PI, p = a => `${150 + 120 * Math.sin(a)} ${150 - 120 * Math.cos(a)}`; s += `<path d="M150 150 L${p(a0)} A120 120 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p(a1)} Z" class="a" style="fill-opacity:${op(i)}"/><rect x="310" y="${90 + i * 40}" width="16" height="16" class="a" style="fill-opacity:${op(i)}"/><text x="336" y="${103 + i * 40}">${cap(r[0])}: ${r[1]} (${f(r[1] / n * 100, 1)}%)</text>`; a0 = a1 }); return s + '<text x="310" y="76" class="lb">Dispositivo</text></svg>' }
+        function hist(c, st, u, xt) { const lo = c[0].lo, hi = c.at(-1).hi, xs = v => 50 + (v - lo) / (hi - lo) * 570, mx = Math.max(...c.map(x => x.f)); let s = '<svg viewBox="0 0 640 300" role="img" aria-label="Histograma"><line x1="50" y1="20" x2="50" y2="250" class="ax"/><line x1="50" y1="250" x2="630" y2="250" class="ax"/><text transform="rotate(-90)" x="-135" y="16" text-anchor="middle" class="lb">Frequência (nº de estudantes)</text>'; c.forEach((k, i) => { const h = k.f / mx * 160; s += `<rect x="${xs(k.lo)}" y="${250 - h}" width="${xs(k.hi) - xs(k.lo)}" height="${h}" class="${i ? 'm' : 'a'}" style="stroke:var(--bg)"/>` + (k.f ? `<text x="${(xs(k.lo) + xs(k.hi)) / 2}" y="${244 - h}" text-anchor="middle">${k.f}</text>` : '') + ax(xs(k.lo), 268) + k.lo + '</text>' }); s += ax(xs(hi), 268) + hi + '</text>';[['Mediana', st.md, 40], ['Média', st.m, 58]].forEach(([t, v, y]) => { s += `<line x1="${xs(v)}" x2="${xs(v)}" y1="${y - 10}" y2="250" class="rf"/><text x="${xs(v) + 5}" y="${y}" class="lb">${t} = ${f(v)} ${u}</text>` }); return s + ax(340, 292) + xt + '</text></svg>' }
+        const fg = (svg, t) => `<figure class="ch">${svg}<figcaption>${t} Fonte: dados da pesquisa (2026).</figcaption></figure>`;
+        function calc(t, a, u, I) {
+            const s = stats(a), F = v => f(v), M = v => u === 'R$' ? 'R$ ' + F(v) : F(v) + ' ' + u, Q = v => u === 'R$' ? F(v) + ' R$²' : F(v) + ' ' + u + '²', L = (k, x) => `<li>${k}: ${x}</li>`, R = x => `<span class="res">${x}</span>`, sx = F(s.sx), q = F(s.sx * s.sx); return `<article class="box calc" style="margin:16px 0"><h3 style="margin-top:0">${t} (n = ${s.n})</h3><p>Rol: ${s.so.map(x => f(x, x % 1 ? 2 : 0)).join('; ')}.</p>
+<h4>Média aritmética</h4><ul>${L('Fórmula', 'x̄ = Σxᵢ / n')}${L('Substituição', 'x̄ = ' + sx + ' / ' + s.n)}${L('Resultado', R('x̄ ≈ ' + M(s.m)))}${L('Interpretação', I.m)}</ul>
+<h4>Moda</h4><ul>${L('Desenvolvimento', 'valor(es) mais frequente(s), com ' + s.mx + ' ocorrências')}${L('Resultado', R('Mo = ' + s.mo.map(M).join(' e ')))}${L('Interpretação', I.mo)}</ul>
+<h4>Mediana</h4><ul>${L('Fórmula', s.n % 2 ? 'n ímpar: posição (n+1)/2' : 'n par: média dos valores nas posições n/2 e n/2+1')}${L('Substituição', s.n % 2 ? '(' + s.n + '+1)/2 = ' + (s.n + 1) / 2 + 'ª posição' : s.n / 2 + 'ª e ' + (s.n / 2 + 1) + 'ª posições: (' + F(s.so[s.n / 2 - 1]) + ' + ' + F(s.so[s.n / 2]) + ') / 2')}${L('Resultado', R('Md = ' + M(s.md)))}${L('Interpretação', I.md)}</ul>
+<h4>Variância amostral</h4><ul>${L('Fórmula', 's² = [Σxᵢ² − (Σxᵢ)²/n] / (n − 1)')}${L('Substituição', 'Σxᵢ² = ' + F(s.sx2) + '; (Σxᵢ)² = ' + q + '; n = ' + s.n)}${L('Desenvolvimento', q + ' / ' + s.n + ' = ' + F(s.sx * s.sx / s.n) + '; Σ(xᵢ − x̄)² = ' + F(s.sx2) + ' − ' + F(s.sx * s.sx / s.n) + ' = ' + F(s.ss) + '; s² = ' + F(s.ss) + ' / ' + (s.n - 1))}${L('Resultado', R('s² ≈ ' + Q(s.v)))}${L('Interpretação', I.v)}</ul>
+<h4>Desvio-padrão amostral</h4><ul>${L('Fórmula', 's = √s²')}${L('Substituição', 's = √' + F(s.v))}${L('Resultado', R('s ≈ ' + M(s.s)))}${L('Interpretação', I.s)}</ul>
+<h4>Amplitude total</h4><ul>${L('Fórmula', 'AT = xmáx − xmín')}${L('Substituição', 'AT = ' + F(s.mxv) + ' − ' + F(s.mn))}${L('Resultado', R('AT = ' + M(s.at)))}${L('Interpretação', I.at)}</ul>
+<h4>Coeficiente de variação</h4><ul>${L('Fórmula', 'CV = (s / x̄) · 100')}${L('Substituição', 'CV = (' + F(s.s) + ' / ' + F(s.m) + ') · 100')}${L('Resultado', R('CV ≈ ' + F(s.cv) + '%'))}${L('Interpretação', I.cv)}</ul></article>`
+        }
+        $('#kpi').innerHTML = [[f(100 * D.filter(r => r.to === 'ChatGPT/IA').length / D.length, 1) + '%', 'usam ChatGPT/IA como principal ferramenta'], [f(stats(H).m) + ' h', 'de estudo digital por semana, em média'], [f(stats(D.map(r => r.no)).m) + ' / 10', 'é a contribuição percebida da tecnologia'], [f(100 * G.filter(v => v === 0).length / G.length, 1) + '%', 'não gastam nada com apps e cursos']].map(k => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+        const fm = v => v === null ? '—' : f(v, v % 1 ? 1 : 0);
+        $('#raw').innerHTML = tbl(['Nº', 'Idade', 'Curso', 'Sem.', 'Horas/sem', 'Nº ferr.', 'Ferramenta', 'Dispositivo', 'Finalidade', 'Nota', 'Distração', 'Gasto (R$)'], D.map((r, i) => [i + 1, r.id, AB[r.cu], r.se, fm(r.h), fm(r.fe), r.to, r.di, r.us, r.no, r.ds, f(r.ga)]));
+        const ch = cls(H, 2, 10, 6), cg = cls(G, 0, 60, 6), lab = c => c.map(k => [k.lo + ' ⊢ ' + k.hi, k.f]);
+        $('#ft').innerHTML = [ftab('Tabela 2 – Curso', freq(D.map(r => CN[r.cu]))), ftab('Tabela 3 – Ferramenta mais usada', freq(D.map(r => r.to))), ftab('Tabela 4 – Dispositivo mais usado', freq(D.map(r => r.di))), ftab('Tabela 5 – Finalidade principal', freq(D.map(r => r.us))), ftab('Tabela 6 – Frequência de distração', freq(D.map(r => r.ds), ['nunca', 'raramente', 'às vezes', 'frequentemente', 'sempre']), 1), ftab('Tabela 7 – Contribuição da tecnologia (0 a 10)', freq(D.map(r => r.no), [7, 8, 9, 10]), 1), ftab('Tabela 8 – Nº de ferramentas (n = ' + FE.length + ')', freq(FE, [2, 3, 4, 5, 6, 7]), 1), ftab('Tabela 9 – Horas semanais em classes (n = ' + H.length + ')', lab(ch), 1), ftab('Tabela 10 – Gasto mensal em R$, em classes (n = 38)', lab(cg), 1)].join('');
+        $('#gr').innerHTML = fg(bar(freq(D.map(r => r.to)), 'Ferramenta digital'), '<b>Gráfico 1 – Ferramenta mais usada nos estudos</b> (n = 38).') + fg(pie(freq(D.map(r => r.di))), '<b>Gráfico 2 – Dispositivo mais usado para estudar</b> (n = 38).') + fg(hist(ch, stats(H), 'h', 'Horas semanais (classes de 10 h)'), '<b>Gráfico 3 – Histograma das horas semanais de estudo digital</b> (n = ' + H.length + ').') + fg(hist(cg, stats(G), 'R$', 'Gasto mensal em R$ (classes de R$ 60)'), '<b>Gráfico 4 – Histograma do gasto mensal</b> (n = 38).');
+        const sh = stats(H), sg = stats(G);
+        $('#cc').innerHTML = calc('Variável 1: horas semanais de estudo digital', H, 'h', { m: 'Em média, cada estudante dedica cerca de 14,5 h por semana (≈ 2 h por dia).', mo: 'Dois padrões frequentes: cerca de 1,5 h e 3 h por dia (bimodal).', md: 'Metade estuda 10 h por semana ou menos; mediana abaixo da média indica assimetria à direita.', v: 'Em horas ao quadrado; o valor alto indica grande variação.', s: 'Cada estudante se afasta da média em cerca de 12,8 h, quase o valor da própria média.', at: 'Diferença de 58 h entre quem mais e quem menos usa.', cv: 'Dispersão alta (CV > 30%): dados heterogêneos e média pouco representativa. Sem os valores de 56 h e 60 h, a média cairia para 12,04 h.' }) + calc('Variável 2: gasto mensal com aplicativos, assinaturas e cursos', G, 'R$', { m: 'Gasto médio de R$ 28,71 por mês, mas esse não é o gasto da maioria.', mo: 'O comportamento mais comum é não gastar nada (63,16%).', md: 'Pelo menos metade não gasta nada; a média é puxada por poucos valores altos.', v: 'Em reais ao quadrado; variação muito grande.', s: 'Os gastos se afastam da média em R$ 62,31, mais que o dobro dela.', at: 'Diferença de R$ 300,00 entre quem não gasta e quem mais gasta.', cv: 'Dispersão altíssima: a média não representa o grupo.' });
+        const rw = (n, a, b) => [n, a, b];
+        $('#rs').innerHTML = tbl(['Medida', 'Horas semanais (n = ' + sh.n + ')', 'Gasto mensal (n = ' + sg.n + ')'], [rw('Média', f(sh.m) + ' h', 'R$ ' + f(sg.m)), rw('Moda', sh.mo.join(' h e ') + ' h', 'R$ ' + f(sg.mo[0])), rw('Mediana', f(sh.md) + ' h', 'R$ ' + f(sg.md)), rw('Variância', f(sh.v) + ' h²', f(sg.v) + ' R$²'), rw('Desvio-padrão', f(sh.s) + ' h', 'R$ ' + f(sg.s)), rw('Amplitude total', f(sh.at) + ' h', 'R$ ' + f(sg.at)), rw('Coef. de variação', f(sh.cv) + '%', f(sg.cv) + '%')]);
+    </script>
+</body>
+
+</html>
